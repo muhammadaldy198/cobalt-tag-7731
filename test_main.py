@@ -46,7 +46,8 @@ def verify_load_bearing_pivot() -> None:
     verified_swap = shipped.replace("unverified", "verified")
     assert verified_swap != shipped
     assert "unverified" in shipped
-    assert not shipped.endswith("verified).'")
+    assert "(verified)" not in shipped
+    assert "(unverified)" in shipped
     downgrade = shipped.replace("grieving (unverified)", "grieving (verified)")
     assert downgrade != shipped
 
